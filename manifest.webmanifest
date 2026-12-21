@@ -1,0 +1,10 @@
+{
+  "name": "FOHOZH — игровой маркетплейс",
+  "short_name": "FOHOZH",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101512",
+  "theme_color": "#c8ff41",
+  "description": "Безопасный маркетплейс игровых товаров, аккаунтов и услуг.",
+  "icons": []
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOHOZH — игровой маркетплейс</title>
+  <meta name="description" content="FOHOZH — безопасный маркетплейс игровых товаров, аккаунтов и услуг." />
+  <meta name="theme-color" content="#101512" />
+  <meta property="og:title" content="FOHOZH — игровой маркетплейс" />
+  <meta property="og:description" content="Аккаунты, внутриигровая валюта и услуги с безопасной сделкой FOHOZH." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff41'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='36' font-weight='700' fill='%23101512'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #e8eee8;
+      --muted: #829087;
+      --paper: #101512;
+      --panel: #151d18;
+      --panel-2: #1b251e;
+      --line: rgba(232, 238, 232, .11);
+      --acid: #c8ff41;
+      --acid-dim: #9ac931;
+      --coral: #ff765e;
+      --sky: #71b9ff;
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+      opacity: .35;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; position: relative; }
+    .topbar { height: 82px; display:flex; align-items:center; justify-content:space-between; border-bottom: 1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap: 12px; font-size: 20px; font-weight: 700; letter-spacing: -.05em; }
+    .brand-mark { width: 29px; height: 29px; border-radius: 9px 9px 9px 2px; background: var(--acid); color: #172010; display:grid; place-items:center; font-weight:700; font-size: 13px; transform: rotate(-8deg); }
+    nav { display:flex; gap: 30px; color: var(--muted); font-size: 14px; }
+    nav a { transition: color .2s ease; }
+    nav a:hover, nav a:focus-visible { color: var(--ink); }
+    .top-actions { display:flex; align-items:center; gap: 12px; }
+    .cart-button { position:relative; width:40px; height:40px; border:1px solid var(--line); border-radius:11px; background:transparent; color:var(--ink); display:grid; place-items:center; }
+    .cart-button svg { width:17px; }
+    .cart-count { position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; padding:0 4px; border-radius:9px; background:var(--acid); color:#10200c; font:600 10px "DM Mono",monospace; display:grid; place-items:center; }
+    .button { border: 0; border-radius: 12px; padding: 11px 16px; color: #101510; background: var(--acid); font-weight: 600; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(200,255,65,.2); }
+    .button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .button.ghost:hover { background: var(--panel-2); box-shadow: none; }
+    .hero { display:grid; grid-template-columns: minmax(0, 1.15fr) minmax(350px, .85fr); gap: 56px; padding: 84px 0 72px; align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap: 8px; color: var(--acid); font: 500 11px "DM Mono", monospace; letter-spacing: .03em; text-transform: uppercase; margin-bottom: 24px; }
+    .eyebrow::before { content:""; width: 18px; height: 1px; background: currentColor; }
+    h1 { font-size: clamp(52px, 7.3vw, 92px); line-height: .92; letter-spacing: -.075em; margin: 0 0 28px; max-width: 720px; }
+    h1 span { color: var(--acid); }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0 0 32px; }
+    .search { display:flex; align-items:center; gap: 12px; width: min(100%, 590px); padding: 7px 8px 7px 18px; border: 1px solid var(--line); background: rgba(21,29,24,.82); border-radius: 14px; box-shadow: var(--shadow); }
+    .search-icon { width: 18px; color: var(--muted); flex: 0 0 auto; }
+    .search input { flex: 1; min-width: 0; border:0; outline:0; background: transparent; color: var(--ink); font-size: 15px; }
+    .search input::placeholder { color: #657369; }
+    .search .button { padding: 11px 15px; border-radius: 10px; }
+    .hero-note { display:flex; align-items:center; gap: 14px; margin-top: 20px; color: var(--muted); font-size: 13px; }
+    .avatars { display:flex; }
+    .avatar { width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--paper); display:grid; place-items:center; font-size: 11px; font-weight:600; color:#152015; margin-left:-6px; }
+    .avatar:first-child { margin-left: 0; }
+    .avatar.a { background: #e7b5ff; } .avatar.b { background: #87dbff; } .avatar.c { background: #ffb078; } .avatar.d { background: #c8ff41; }
+    .hero-art { min-height: 440px; position:relative; }
+    .hero-art::before { content:""; position:absolute; width: 360px; height: 360px; right: 0; top: 24px; background: var(--acid); filter: blur(80px); opacity:.11; border-radius: 50%; }
+    .deal-card { position:absolute; inset: 22px 10px 22px 25px; padding: 18px; border: 1px solid rgba(232,238,232,.16); background: linear-gradient(135deg, rgba(38,51,39,.94), rgba(17,24,20,.96)); border-radius: 22px; box-shadow: var(--shadow); transform: rotate(3deg); }
+    .deal-card::after { content:""; position:absolute; inset: 12px; border: 1px solid rgba(200,255,65,.12); border-radius: 16px; pointer-events:none; }
+    .deal-top { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
+    .live { display:flex; align-items:center; gap: 7px; color: var(--acid); font: 500 11px "DM Mono", monospace; text-transform: uppercase; }
+    .live::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 0 5px rgba(200,255,65,.12); }
+    .deal-code { color: var(--muted); font: 11px "DM Mono", monospace; }
+    .game-tile { height: 190px; margin: 22px 0 18px; border-radius: 14px; position:relative; overflow:hidden; background: linear-gradient(130deg, #303f28, #19271e 45%, #e35b3f 45%, #e35b3f 52%, #152117 52%); }
+    .game-tile::before { content:"VALORANT"; position:absolute; left: 18px; bottom: 14px; color: rgba(255,255,255,.9); font-weight: 700; font-size: 23px; letter-spacing: -.06em; transform: skew(-10deg); }
+    .game-tile::after { content:"V"; position:absolute; right: 18px; top: 10px; color: rgba(200,255,65,.7); font-size: 120px; line-height: 1; font-weight:700; }
+    .deal-title { font-size: 21px; letter-spacing:-.04em; margin-bottom: 7px; }
+    .deal-sub { color:var(--muted); font-size:13px; }
+    .deal-bottom { display:flex; align-items:end; justify-content:space-between; margin-top: 20px; position:relative; z-index:1; }
+    .price { font-size: 30px; font-weight: 600; letter-spacing:-.06em; } .price small { color:var(--muted); font-size:12px; font-weight:400; letter-spacing:0; }
+    .verified { display:flex; align-items:center; gap:6px; color: var(--acid); font-size:12px; }
+    .verified svg { width: 15px; }
+    .float-tag { position:absolute; z-index:2; padding: 12px 14px; border:1px solid var(--line); background: #1c271e; border-radius: 12px; box-shadow: var(--shadow); font-size: 12px; }
+    .float-tag b { display:block; font-size: 17px; letter-spacing:-.04em; margin-bottom:2px; } .float-tag span { color:var(--muted); }
+    .tag-one { top: 0; left: 0; transform: rotate(-6deg); } .tag-two { right: 0; bottom: 7px; transform: rotate(5deg); }
+    .trust-row { display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background:var(--line); }
+    .trust-item { padding: 20px 24px; background:var(--paper); display:flex; gap: 12px; align-items:center; }
+    .trust-icon { width: 33px; height:33px; display:grid; place-items:center; border-radius:10px; background:var(--panel-2); color:var(--acid); font-size: 16px; }
+    .trust-item strong { display:block; font-size:14px; font-weight:500; } .trust-item span { display:block; margin-top:3px; color:var(--muted); font-size:12px; }
+    .section { padding: 92px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap: 20px; margin-bottom: 28px; }
+    .section-title { font-size: 38px; line-height:1; letter-spacing:-.06em; margin: 0; } .section-desc { color:var(--muted); max-width:340px; line-height:1.45; font-size:14px; margin:0; }
+    .category-row { display:flex; gap: 8px; overflow:auto; padding-bottom: 2px; margin-bottom: 18px; scrollbar-width:none; }
+    .category-row::-webkit-scrollbar { display:none; }
+    .pill { white-space:nowrap; padding: 10px 14px; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius: 10px; font-size:13px; transition: .2s ease; }
+    .pill:hover, .pill.active { color:#10200c; background:var(--acid); border-color:var(--acid); }
+    .market-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .listing { position:relative; padding: 10px; border:1px solid var(--line); background:var(--panel); border-radius: 16px; transition: transform .2s ease, border-color .2s ease; overflow:hidden; }
+    .listing:hover { transform:translateY(-3px); border-color:rgba(200,255,65,.4); }
+    .listing-image { height: 182px; border-radius: 10px; position:relative; overflow:hidden; padding:14px; }
+    .listing-image::after { content:""; position:absolute; inset: 0; background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.42)); }
+    .listing-image.valorant { background:linear-gradient(125deg,#d96b48, #723323 45%, #1d2722 45%); }
+    .listing-image.cs { background:linear-gradient(135deg,#405a68,#16262f 60%,#c49055); }
+    .listing-image.gta { background:linear-gradient(135deg,#faaf45,#ca4f42 48%,#261f29 49%); }
+    .listing-image.minecraft { background:linear-gradient(135deg,#72ad4c,#304e32 48%,#24221c 49%); }
+    .listing-image.fortnite { background:linear-gradient(135deg,#6e7dfa,#272d74 55%,#c35eff); }
+    .listing-image.steam { background:linear-gradient(135deg,#6db4d5,#1e3e52 56%,#0d151a); }
+    .listing-game { position:absolute; left: 14px; bottom: 13px; z-index:1; font-weight:600; font-size: 21px; letter-spacing:-.06em; }
+    .listing-badge { position:absolute; top: 12px; left:12px; z-index:1; padding:5px 8px; border-radius:6px; background:rgba(15,21,17,.75); backdrop-filter:blur(8px); color:var(--acid); font: 10px "DM Mono",monospace; text-transform:uppercase; }
+    .heart { position:absolute; top: 12px; right:12px; z-index:2; width:31px; height:31px; border:0; border-radius:50%; background:rgba(15,21,17,.7); color:var(--ink); display:grid; place-items:center; font-size:15px; }
+    .heart.active { color:var(--coral); }
+    .listing-info { padding: 15px 6px 6px; }
+    .listing-title { font-size:16px; letter-spacing:-.02em; margin-bottom: 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .listing-meta { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:12px; }
+    .seller { display:flex; align-items:center; gap:6px; } .seller-dot { width:7px; height:7px; border-radius:50%; background:var(--acid); }
+    .listing-price { color:var(--ink); font-size:17px; font-weight:600; }
+    .market-more { text-align:center; margin-top: 24px; }
+    .ideas { display:grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items:start; }
+    .ideas-lead { position:sticky; top: 25px; } .ideas-lead .section-title { font-size:52px; max-width:390px; } .ideas-lead p { color:var(--muted); line-height:1.55; max-width:330px; margin: 20px 0 26px; }
+    .idea-list { border-top:1px solid var(--line); }
+    .idea { display:grid; grid-template-columns: 38px 1fr auto; gap: 17px; padding: 23px 0; border-bottom:1px solid var(--line); align-items:start; }
+    .idea-number { color:var(--acid); font: 12px "DM Mono",monospace; padding-top:4px; } .idea h3 { margin:0 0 6px; font-size:20px; letter-spacing:-.04em; } .idea p { color:var(--muted); font-size:14px; line-height:1.45; margin:0; max-width:420px; } .idea-mark { width:31px; height:31px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--muted); }
+    .creator { padding: 32px; border:1px solid rgba(200,255,65,.25); background:linear-gradient(110deg, #1d2d1f, #131c16); border-radius: 18px; display:grid; grid-template-columns: 1fr auto; align-items:center; gap: 24px; }
+    .creator h2 { font-size:30px; letter-spacing:-.06em; margin:0 0 8px; } .creator p { margin:0; color:var(--muted); font-size:14px; } .creator .button { white-space:nowrap; }
+    footer { border-top:1px solid var(--line); padding: 28px 0 38px; color:var(--muted); display:flex; align-items:center; justify-content:space-between; font-size:13px; } footer .brand { color:var(--ink); font-size:16px; } .footer-links { display:flex; gap:20px; }
+    .toast { position:fixed; right:22px; bottom:22px; z-index:10; padding: 14px 17px; background:var(--acid); color:#14200e; border-radius:11px; font-weight:600; font-size:13px; box-shadow:0 16px 36px rgba(0,0,0,.3); transform:translateY(25px); opacity:0; pointer-events:none; transition:.25s ease; } .toast.show { transform:translateY(0); opacity:1; }
+    .modal-backdrop { position:fixed; inset:0; z-index:20; display:none; place-items:center; padding:20px; background:rgba(4,8,5,.72); backdrop-filter:blur(13px); }
+    .modal-backdrop.open { display:grid; }
+    .modal { width:min(560px,100%); max-height:min(720px,calc(100vh - 40px)); overflow:auto; padding:28px; border:1px solid rgba(232,238,232,.16); border-radius:20px; background:#172019; box-shadow:0 30px 100px rgba(0,0,0,.48); position:relative; }
+    .modal.wide { width:min(760px,100%); }
+    .modal-close { position:absolute; top:17px; right:17px; width:31px; height:31px; border:1px solid var(--line); border-radius:50%; color:var(--muted); background:transparent; font-size:18px; }
+    .modal-kicker { color:var(--acid); font:11px "DM Mono",monospace; text-transform:uppercase; margin-bottom:12px; }
+    .modal h2 { margin:0 0 9px; font-size:32px; letter-spacing:-.06em; }
+    .modal p { color:var(--muted); line-height:1.5; font-size:14px; margin:0 0 20px; }
+    .detail-visual { height:170px; border-radius:13px; margin:18px 0; display:flex; align-items:end; padding:16px; font-size:28px; font-weight:600; letter-spacing:-.06em; }
+    .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:18px 0 23px; }
+    .detail-stat { padding:13px; background:rgba(255,255,255,.04); border-radius:10px; }
+    .detail-stat span { display:block; color:var(--muted); font-size:11px; margin-bottom:4px; } .detail-stat b { font-size:15px; }
+    .modal-actions { display:flex; gap:10px; align-items:center; } .modal-actions .button { flex:1; }
+    .field { margin:0 0 14px; } .field label { display:block; color:var(--muted); font-size:12px; margin-bottom:7px; } .field input, .field select, .field textarea { width:100%; color:var(--ink); background:#111812; border:1px solid var(--line); border-radius:10px; padding:12px; outline:0; } .field textarea { min-height:80px; resize:vertical; }
+    .account-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:22px 0; } .account-stat { padding:14px; border:1px solid var(--line); border-radius:11px; } .account-stat b { display:block; font-size:22px; letter-spacing:-.06em; } .account-stat span { color:var(--muted); font-size:11px; }
+    .order-row { display:flex; justify-content:space-between; gap:14px; padding:15px 0; border-top:1px solid var(--line); font-size:13px; } .order-row span { color:var(--muted); display:block; margin-top:4px; font-size:12px; } .order-row b { white-space:nowrap; }
+    .seller-panel { display:grid; grid-template-columns:1fr 1fr; gap:24px; } .seller-panel .seller-form { border-left:1px solid var(--line); padding-left:24px; }
+    .revenue-card { margin:18px 0; padding:15px; border:1px solid rgba(200,255,65,.2); border-radius:11px; background:rgba(200,255,65,.05); }
+    .revenue-card strong { display:block; font-size:13px; margin-bottom:5px; } .revenue-card span { color:var(--muted); font-size:12px; line-height:1.45; }
+    .revenue-line { display:flex; justify-content:space-between; gap:10px; margin-top:11px; padding-top:11px; border-top:1px solid rgba(200,255,65,.13); font-size:12px; } .revenue-line b { color:var(--acid); }
+    .empty-state { padding:18px; border:1px dashed var(--line); border-radius:11px; color:var(--muted); font-size:13px; }
+    .faq-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .faq-item { border:1px solid var(--line); border-radius:12px; padding:17px 18px; background:rgba(255,255,255,.018); }
+    .faq-item summary { cursor:pointer; font-weight:500; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+    .faq-item summary::-webkit-details-marker { display:none; } .faq-item summary::after { content:'+'; color:var(--acid); font-size:20px; line-height:1; } .faq-item[open] summary::after { content:'−'; }
+    .faq-item p { color:var(--muted); font-size:13px; line-height:1.5; margin:13px 0 0; }
+    .status-strip { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; } .status-chip { color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:8px 11px; font-size:11px; } .status-chip b { color:var(--acid); font-weight:500; }
+    @media (max-width: 880px) { .hero { grid-template-columns:1fr; padding-top:60px; } .hero-art { min-height:390px; max-width:580px; width:100%; margin:0 auto; } .trust-row { grid-template-columns:repeat(2,1fr); } .market-grid { grid-template-columns:repeat(2,1fr); } .ideas { grid-template-columns:1fr; gap:36px; } .ideas-lead { position:static; } }
+    @media (max-width: 620px) { .shell { width:min(100% - 28px, 1180px); } .topbar { height:68px; } nav { display:none; } .top-actions .button.ghost { display:none; } .top-actions { gap:7px; } .top-actions > .button:not(.ghost) { padding:10px 11px; font-size:12px; } .hero { padding:52px 0 52px; gap:32px; } h1 { font-size: clamp(48px, 15vw, 72px); } .hero-copy { font-size:15px; } .search { align-items:stretch; flex-wrap:wrap; padding:10px; } .search input { min-width:calc(100% - 38px); } .search .button { width:100%; } .hero-art { min-height:350px; } .deal-card { inset: 22px 6px 18px 16px; } .float-tag { transform:scale(.88); } .tag-one { left:-12px; } .tag-two { right:-12px; } .trust-row { grid-template-columns:1fr; } .section { padding:65px 0; } .section-head { display:block; } .section-title { font-size:34px; margin-bottom:12px; } .market-grid { grid-template-columns:1fr 1fr; gap:9px; } .listing { padding:7px; border-radius:12px; } .listing-image { height:132px; } .listing-info { padding:11px 4px 4px; } .listing-title { font-size:13px; } .listing-meta { font-size:10px; } .listing-price { font-size:14px; } .listing-game { font-size:17px; left:10px; bottom:10px; } .listing-badge { top:8px; left:8px; font-size:8px; } .heart { top:8px; right:8px; width:27px; height:27px; } .ideas-lead .section-title { font-size:42px; } .idea { grid-template-columns:28px 1fr 25px; gap:10px; } .idea h3 { font-size:17px; } .idea p { font-size:13px; } .creator { display:block; padding:23px; } .creator h2 { font-size:24px; } .creator .button { margin-top:18px; width:100%; } footer { display:block; } .footer-links { margin-top:16px; flex-wrap:wrap; gap:12px; } .modal { padding:22px; } .modal h2 { font-size:27px; } .seller-panel { display:block; } .seller-panel .seller-form { border-left:0; border-top:1px solid var(--line); margin-top:20px; padding:20px 0 0; } .faq-grid { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="FOHOZH — на главную"><span class="brand-mark">F</span> FOHOZH</a>
+    <nav aria-label="Основная навигация"><a href="#market">Маркет</a><a href="#ideas">Почему мы</a><a href="#sell">Продавцам</a></nav>
+    <div class="top-actions"><button class="cart-button" id="ordersButton" aria-label="Открыть заказы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h2l2 11h9l2-8H7"></path><circle cx="10" cy="20" r="1.5"></circle><circle cx="17" cy="20" r="1.5"></circle></svg><span class="cart-count" id="cartCount">0</span></button><button class="button ghost" id="loginButton">Войти</button><button class="button" id="accountButton">Создать аккаунт</button></div>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">Игровой маркетплейс нового ритма</div>
+        <h1>Покупай быстрее.<br><span>Играй дольше.</span></h1>
+        <p class="hero-copy">Аккаунты, внутриигровая валюта и услуги от людей, которым можно доверять. Сделки проходят в безопасной сделке FOHOZH, а нужное находится за пару кликов.</p>
+        <div class="search" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="searchInput" type="search" placeholder="Найти игру, предмет или услугу" aria-label="Поиск по маркету" />
+          <button class="button" id="searchButton">Найти</button>
+        </div>
+        <div class="hero-note"><div class="avatars"><span class="avatar a">М</span><span class="avatar b">А</span><span class="avatar c">Р</span><span class="avatar d">К</span></div><span>Уже 48 200 игроков в FOHOZH сегодня</span></div>
+      </div>
+      <div class="hero-art" aria-label="Пример быстрой сделки">
+        <div class="float-tag tag-one"><b>−12%</b><span>умный прайс</span></div>
+        <div class="float-tag tag-two"><b>4.98 <span style="color:var(--acid)">★</span></b><span>средний рейтинг</span></div>
+        <article class="deal-card">
+          <div class="deal-top"><span class="live">сделка онлайн</span><span class="deal-code">#FH-9204</span></div>
+          <div class="game-tile"></div>
+          <div class="deal-title">Valorant · Radiant ready</div><div class="deal-sub">Аккаунт с 42 агентами · смена почты включена</div>
+          <div class="deal-bottom"><div class="price">2 490 ₽ <small>₽</small></div><div class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"></path></svg>Проверено</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-row shell" aria-label="Преимущества FOHOZH">
+      <div class="trust-item"><div class="trust-icon">⌁</div><div><strong>Безопасная сделка</strong><span>Деньги под защитой до выдачи</span></div></div>
+      <div class="trust-item"><div class="trust-icon">✦</div><div><strong>Живой рейтинг</strong><span>Видно, кто реально продаёт</span></div></div>
+      <div class="trust-item"><div class="trust-icon">↯</div><div><strong>Мгновенная выдача</strong><span>Большинство заказов — за 30 сек</span></div></div>
+      <div class="trust-item"><div class="trust-icon">◌</div><div><strong>Поддержка 24/7</strong><span>Не оставим один на один</span></div></div>
+    </section>
+
+    <section class="shell section" id="market">
+      <div class="section-head"><div><div class="eyebrow">Выбор игроков</div><h2 class="section-title">Горячее на маркете</h2></div><p class="section-desc">Подборка предложений с быстрой выдачей и рейтингом от 4.8. Фильтруй, сравнивай, забирай.</p></div>
+      <div class="category-row" role="tablist" aria-label="Категории"><button class="pill active" data-filter="all">Все предложения</button><button class="pill" data-filter="accounts">Аккаунты</button><button class="pill" data-filter="currency">Валюта</button><button class="pill" data-filter="items">Предметы</button><button class="pill" data-filter="services">Услуги</button></div>
+      <div class="market-grid" id="marketGrid">
+        <article class="listing" data-category="accounts" data-name="valorant аккаунт radiant" data-id="valorant-radiant" data-title="Radiant аккаунт · 42 агента" data-price="2490" data-seller="neon.market" data-game="VALORANT"><div class="listing-image valorant"><span class="listing-badge">хит недели</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">VALORANT</span></div><div class="listing-info"><div class="listing-title">Radiant аккаунт · 42 агента</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> neon.market · 4.99</span><b class="listing-price">2 490 ₽</b></div></div></article>
+        <article class="listing" data-category="items" data-name="cs2 нож emerald" data-id="cs2-karambit" data-title="Karambit Emerald · float 0.02" data-price="18900" data-seller="dropzone" data-game="CS2"><div class="listing-image cs"><span class="listing-badge">проверено</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">CS2</span></div><div class="listing-info"><div class="listing-title">Karambit Emerald · float 0.02</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> dropzone · 4.97</span><b class="listing-price">18 900 ₽</b></div></div></article>
+        <article class="listing" data-category="currency" data-name="gta online деньги shark cards" data-id="gta-cash" data-title="10 000 000 GTA$ · Xbox" data-price="690" data-seller="vice.city" data-game="GTA ONLINE"><div class="listing-image gta"><span class="listing-badge">мгновенно</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">GTA ONLINE</span></div><div class="listing-info"><div class="listing-title">10 000 000 GTA$ · Xbox</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> vice.city · 4.95</span><b class="listing-price">690 ₽</b></div></div></article>
+        <article class="listing" data-category="currency" data-name="minecraft hypixel skyblock coins" data-id="minecraft-coins" data-title="1B coins · Hypixel Skyblock" data-price="1100" data-seller="blockbank" data-game="MINECRAFT"><div class="listing-image minecraft"><span class="listing-badge">−8% сегодня</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">MINECRAFT</span></div><div class="listing-info"><div class="listing-title">1B coins · Hypixel Skyblock</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> blockbank · 4.98</span><b class="listing-price">1 100 ₽</b></div></div></article>
+        <article class="listing" data-category="services" data-name="fortnite rank arena coaching" data-id="fortnite-champion" data-title="Ап до Champion · с голосом" data-price="1800" data-seller="aimcoach" data-game="FORTNITE"><div class="listing-image fortnite"><span class="listing-badge">новинка</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">FORTNITE</span></div><div class="listing-info"><div class="listing-title">Ап до Champion · с голосом</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> aimcoach · 5.00</span><b class="listing-price">1 800 ₽</b></div></div></article>
+        <article class="listing" data-category="accounts" data-name="steam аккаунт top games" data-id="steam-oldschool" data-title="Steam · 120 игр · 7 лет" data-price="3250" data-seller="oldschool" data-game="STEAM"><div class="listing-image steam"><span class="listing-badge">бонус внутри</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">STEAM</span></div><div class="listing-info"><div class="listing-title">Steam · 120 игр · 7 лет</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> oldschool · 4.96</span><b class="listing-price">3 250 ₽</b></div></div></article>
+      </div>
+      <div class="market-more"><button class="button ghost" id="moreButton">Смотреть весь маркет</button></div>
+    </section>
+
+    <section class="shell section ideas" id="ideas">
+      <div class="ideas-lead"><div class="eyebrow">Наши правила игры</div><h2 class="section-title">Почему FOHOZH ощущается иначе</h2><p>Мы убрали шум из покупки и оставили главное: понятную цену, честную репутацию и ощущение, что ты контролируешь сделку.</p><button class="button" data-toast="Открываем гайд по безопасным покупкам">Как это работает</button></div>
+      <div class="idea-list">
+        <article class="idea"><span class="idea-number">01</span><div><h3>Умная цена, а не случайная</h3><p>Показываем историю цены и честный диапазон по рынку. Ты видишь, где скидка настоящая, а где просто зачёркнутая цифра.</p></div><span class="idea-mark">↗</span></article>
+        <article class="idea"><span class="idea-number">02</span><div><h3>Репутация, которую нельзя накрутить</h3><p>Отзывы привязаны к завершённым заказам, а рейтинг продавца меняется от качества каждой сделки.</p></div><span class="idea-mark">✦</span></article>
+        <article class="idea"><span class="idea-number">03</span><div><h3>Один тап до повторной покупки</h3><p>Сохраняй любимых продавцов, следи за ценой и получай сигнал, когда нужный предмет снова в наличии.</p></div><span class="idea-mark">♡</span></article>
+        <article class="idea"><span class="idea-number">04</span><div><h3>Режим «срочно в игру»</h3><p>Фильтр по времени выдачи оставляет только предложения, которые можно забрать прямо сейчас.</p></div><span class="idea-mark">↯</span></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="sell"><div class="creator"><div><h2>Продаёшь сам? Добро пожаловать.</h2><p>Создай витрину за 3 минуты, подключи безопасную сделку и получай заказы, пока играешь.</p><div class="status-strip"><span class="status-chip"><b>●</b> маркет работает</span><span class="status-chip">публикация бесплатная</span><span class="status-chip">комиссия 5% с сделки</span></div></div><button class="button">Стать продавцом</button></div></section>
+    <section class="shell section" id="faq"><div class="section-head"><div><div class="eyebrow">Без мелкого шрифта</div><h2 class="section-title">Частые вопросы</h2></div><p class="section-desc">Простые ответы до первой сделки. Если не нашли нужное — поддержка подключится в чате.</p></div><div class="faq-grid"><details class="faq-item"><summary>Когда продавец получает деньги?</summary><p>После того как покупатель подтвердил получение товара. До этого деньги находятся под защитой безопасной сделки.</p></details><details class="faq-item"><summary>Сколько стоит размещение?</summary><p>Нисколько. Размещение и создание витрины бесплатны, FOHOZH получает 5% только с завершённой сделки.</p></details><details class="faq-item"><summary>Что делать, если товар не выдали?</summary><p>Открой спор из заказа. Поддержка проверит историю переписки и вернёт деньги, если продавец нарушил условия.</p></details><details class="faq-item"><summary>Можно ли продавать свои услуги?</summary><p>Да. Буст, коучинг, настройка и другие игровые услуги можно оформить отдельным лотом с понятным сроком выполнения.</p></details></div></section>
+  </main>
+
+  <footer class="shell"><a class="brand" href="#top"><span class="brand-mark">F</span> FOHOZH</a><span>Маркетплейс, который играет на твоей стороне</span><div class="footer-links"><a href="#market">Маркет</a><a href="#ideas">Безопасность</a><a href="#faq">FAQ</a><a href="terms.html">Правила</a></div></footer>
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true"><article class="modal"><button class="modal-close" data-close="detailModal" aria-label="Закрыть">×</button><div class="modal-kicker" id="detailGame">VALORANT · проверено</div><h2 id="detailTitle">Radiant аккаунт · 42 агента</h2><p>Продавец <strong id="detailSeller">neon.market</strong> · рейтинг 4.99. Данные выдаются автоматически после оплаты, а деньги остаются под защитой FOHOZH до подтверждения.</p><div class="detail-visual valorant" id="detailVisual">VALORANT</div><div class="detail-grid"><div class="detail-stat"><span>Цена сегодня</span><b id="detailPrice">2 490 ₽</b></div><div class="detail-stat"><span>Средняя выдача</span><b>до 30 секунд</b></div><div class="detail-stat"><span>Отзывы</span><b>128 покупок</b></div><div class="detail-stat"><span>Гарантия</span><b>24 часа</b></div></div><div class="modal-actions"><button class="button ghost" id="favoriteDetail">♡ В избранное</button><button class="button" id="buyDetail">Оформить заказ</button></div></article></div>
+  <div class="modal-backdrop" id="ordersModal" aria-hidden="true"><article class="modal"><button class="modal-close" data-close="ordersModal" aria-label="Закрыть">×</button><div class="modal-kicker">Твой FOHOZH</div><h2>Заказы и избранное</h2><p>Здесь появятся сделки, которые ты оформил, и лоты, которые не хочешь потерять.</p><div id="ordersContent"><div class="empty-state">Заказов пока нет. Открой любой лот в маркете и оформи первую сделку.</div></div></article></div>
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true"><article class="modal"><button class="modal-close" data-close="loginModal" aria-label="Закрыть">×</button><div class="modal-kicker">Добро пожаловать</div><h2>Войти в FOHOZH</h2><p>Сохраняй избранное, отслеживай заказы и управляй своей витриной.</p><div class="field"><label for="loginEmail">Почта</label><input id="loginEmail" type="email" placeholder="you@example.com"></div><div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" placeholder="••••••••"></div><button class="button" id="loginSubmit" style="width:100%">Войти</button></article></div>
+  <div class="modal-backdrop" id="accountModal" aria-hidden="true"><article class="modal"><button class="modal-close" data-close="accountModal" aria-label="Закрыть">×</button><div class="modal-kicker">Старт за минуту</div><h2>Создать аккаунт</h2><p>Один профиль для покупок, продаж и честной репутации.</p><div class="field"><label for="accountName">Никнейм</label><input id="accountName" placeholder="например, neon.player"></div><div class="field"><label for="accountEmail">Почта</label><input id="accountEmail" type="email" placeholder="you@example.com"></div><button class="button" id="accountSubmit" style="width:100%">Продолжить</button></article></div>
+  <div class="modal-backdrop" id="sellerModal" aria-hidden="true"><article class="modal wide"><button class="modal-close" data-close="sellerModal" aria-label="Закрыть">×</button><div class="modal-kicker">FOHOZH для продавцов</div><h2>Запусти свою витрину</h2><p>Создай первое объявление — оно появится в маркете после отправки. Публикация бесплатная, FOHOZH получает 5% только с завершённой сделки.</p><div class="seller-panel"><div><div class="account-summary"><div class="account-stat"><b id="sellerPayout">0 ₽</b><span>к выплате</span></div><div class="account-stat"><b id="sellerOrders">0</b><span>заказов</span></div><div class="account-stat"><b>5%</b><span>комиссия FOHOZH</span></div></div><div class="revenue-card"><strong>Как мы зарабатываем</strong><span>Продавец не платит за вход и размещение. Комиссия появляется только когда покупатель подтвердил получение товара.</span><div class="revenue-line"><span>Сделка на 1 000 ₽</span><b>50 ₽ FOHOZH</b></div></div><div class="empty-state" id="sellerEmpty">Твоя витрина пока пуста. Добавь лот справа, чтобы начать собирать рейтинг.</div></div><div class="seller-form"><div class="field"><label for="listingName">Название лота</label><input id="listingName" placeholder="Например, 1B coins · Hypixel"></div><div class="field"><label for="listingPrice">Цена, ₽</label><input id="listingPrice" type="number" placeholder="990"></div><div class="field"><label for="listingGame">Игра</label><select id="listingGame"><option>VALORANT</option><option>CS2</option><option>MINECRAFT</option><option>GTA ONLINE</option><option>FORTNITE</option></select></div><button class="button" id="listingSubmit" style="width:100%">Опубликовать лот</button></div></div></article></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const toast = document.querySelector('#toast');
+    let toastTimer;
+    function showToast(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
+    const state = { orders: JSON.parse(localStorage.getItem('fohozh-orders') || '[]'), favorites: JSON.parse(localStorage.getItem('fohozh-favorites') || '[]'), listings: JSON.parse(localStorage.getItem('fohozh-listings') || '[]') };
+    const money = (value) => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+    const openModal = (id) => { const modal = document.querySelector('#' + id); modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); };
+    const closeModal = (id) => { const modal = document.querySelector('#' + id); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); };
+    document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => closeModal(button.dataset.close)));
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(backdrop.id); }));
+    document.querySelectorAll('[data-toast]').forEach((button) => button.addEventListener('click', () => showToast(button.dataset.toast)));
+    document.querySelector('#loginButton').addEventListener('click', () => openModal('loginModal'));
+    document.querySelector('#accountButton').addEventListener('click', () => openModal('accountModal'));
+    document.querySelector('#loginSubmit').addEventListener('click', () => { closeModal('loginModal'); showToast('Добро пожаловать в FOHOZH'); });
+    document.querySelector('#accountSubmit').addEventListener('click', () => { closeModal('accountModal'); showToast('Профиль создан — можно покупать'); });
+    const cards = [...document.querySelectorAll('.listing')];
+    const detailModal = document.querySelector('#detailModal'); let selectedCard = null;
+    function syncCart() { document.querySelector('#cartCount').textContent = state.orders.length; document.querySelector('#ordersContent').innerHTML = state.orders.length ? state.orders.map((order) => `<div class="order-row"><div><b>${order.title}</b><span>${order.game} · продавец ${order.seller}</span></div><b>${money(order.price)}</b></div>`).join('') : '<div class="empty-state">Заказов пока нет. Открой любой лот в маркете и оформи первую сделку.</div>'; }
+    function toggleFavorite(card) { const id = card.dataset.id; const index = state.favorites.indexOf(id); if (index >= 0) state.favorites.splice(index, 1); else state.favorites.push(id); localStorage.setItem('fohozh-favorites', JSON.stringify(state.favorites)); const heart = card.querySelector('.heart'); heart.classList.toggle('active', state.favorites.includes(id)); heart.textContent = state.favorites.includes(id) ? '♥' : '♡'; return state.favorites.includes(id); }
+    document.querySelectorAll('.heart').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); const saved = toggleFavorite(button.closest('.listing')); showToast(saved ? 'Добавили в избранное' : 'Убрали из избранного'); }));
+    cards.forEach((card) => card.addEventListener('click', () => { selectedCard = card; document.querySelector('#detailGame').textContent = card.dataset.game + ' · проверено'; document.querySelector('#detailTitle').textContent = card.dataset.title; document.querySelector('#detailSeller').textContent = card.dataset.seller; document.querySelector('#detailPrice').textContent = money(card.dataset.price); document.querySelector('#detailVisual').className = 'detail-visual ' + card.querySelector('.listing-image').classList[1]; const fav = state.favorites.includes(card.dataset.id); document.querySelector('#favoriteDetail').textContent = fav ? '♥ В избранном' : '♡ В избранное'; openModal('detailModal'); }));
+    document.querySelector('#favoriteDetail').addEventListener('click', () => { if (!selectedCard) return; const saved = toggleFavorite(selectedCard); document.querySelector('#favoriteDetail').textContent = saved ? '♥ В избранном' : '♡ В избранное'; showToast(saved ? 'Сохранили лот' : 'Убрали из избранного'); });
+    document.querySelector('#buyDetail').addEventListener('click', () => { if (!selectedCard) return; state.orders.unshift({ title:selectedCard.dataset.title, seller:selectedCard.dataset.seller, game:selectedCard.dataset.game, price:Number(selectedCard.dataset.price) }); localStorage.setItem('fohozh-orders', JSON.stringify(state.orders)); syncCart(); closeModal('detailModal'); showToast('Заказ создан — продавец получил уведомление'); });
+    document.querySelector('#ordersButton').addEventListener('click', () => { syncCart(); openModal('ordersModal'); });
+    const pills = [...document.querySelectorAll('.pill')];
+    const input = document.querySelector('#searchInput');
+    function applyFilters() { const selected = document.querySelector('.pill.active').dataset.filter; const query = input.value.trim().toLowerCase(); let visible = 0; cards.forEach((card) => { const matchesCategory = selected === 'all' || card.dataset.category === selected; const matchesQuery = !query || card.dataset.name.includes(query); const show = matchesCategory && matchesQuery; card.style.display = show ? '' : 'none'; if (show) visible += 1; }); if (!visible) showToast('Ничего не нашли — попробуй другое слово'); }
+    pills.forEach((pill) => pill.addEventListener('click', () => { pills.forEach((item) => item.classList.remove('active')); pill.classList.add('active'); applyFilters(); }));
+    input.addEventListener('input', applyFilters);
+    document.querySelector('#searchButton').addEventListener('click', () => { applyFilters(); document.querySelector('#market').scrollIntoView({ behavior: 'smooth' }); });
+    document.querySelector('#moreButton').addEventListener('click', () => showToast('Новые лоты уже подгружаются'));
+    function renderSellerStats() { const revenue = state.listings.reduce((sum, listing) => sum + Math.round(listing.price * .05), 0); document.querySelector('#sellerPayout').textContent = money(revenue); document.querySelector('#sellerOrders').textContent = state.listings.length; document.querySelector('#sellerEmpty').textContent = state.listings.length ? `Опубликовано лотов: ${state.listings.length}. Следи за заказами в этом кабинете.` : 'Твоя витрина пока пуста. Добавь лот справа, чтобы начать собирать рейтинг.'; }
+    function addListingCard(listing) { const card = document.createElement('article'); card.className = 'listing'; card.dataset.category = 'services'; card.dataset.name = listing.name.toLowerCase(); card.dataset.id = listing.id; card.dataset.title = listing.name; card.dataset.price = listing.price; card.dataset.seller = 'твоя витрина'; card.dataset.game = listing.game; card.innerHTML = `<div class="listing-image minecraft"><span class="listing-badge">новый продавец</span><button class="heart" aria-label="Добавить в избранное">♡</button><span class="listing-game">${listing.game}</span></div><div class="listing-info"><div class="listing-title">${listing.name}</div><div class="listing-meta"><span class="seller"><i class="seller-dot"></i> твоя витрина · новый</span><b class="listing-price">${money(listing.price)}</b></div></div>`; document.querySelector('#marketGrid').prepend(card); cards.push(card); card.querySelector('.heart').addEventListener('click', (event) => { event.stopPropagation(); const saved = toggleFavorite(card); showToast(saved ? 'Добавили в изббранное' : 'Убрали из избранного'); }); card.addEventListener('click', () => { selectedCard = card; document.querySelector('#detailGame').textContent = card.dataset.game + ' · новый продавец'; document.querySelector('#detailTitle').textContent = card.dataset.title; document.querySelector('#detailSeller').textContent = card.dataset.seller; document.querySelector('#detailPrice').textContent = money(card.dataset.price); openModal('detailModal'); }); }
+    document.querySelector('#listingSubmit').addEventListener('click', () => { const name = document.querySelector('#listingName').value.trim(); const price = Number(document.querySelector('#listingPrice').value); const game = document.querySelector('#listingGame').value; if (!name || !price || price < 1) { showToast('Заполни название и цену'); return; } const listing = { id:'seller-' + Date.now(), name, price, game }; state.listings.unshift(listing); localStorage.setItem('fohozh-listings', JSON.stringify(state.listings)); addListingCard(listing); renderSellerStats(); closeModal('sellerModal'); document.querySelector('#listingName').value = ''; document.querySelector('#listingPrice').value = ''; showToast('Лот опубликован в маркете'); });
+    document.querySelector('#sell .button').addEventListener('click', () => { renderSellerStats(); openModal('sellerModal'); });
+    state.listings.slice().reverse().forEach(addListingCard);
+    state.favorites.forEach((id) => { const card = document.querySelector(`[data-id="${id}"]`); if (card) { const heart = card.querySelector('.heart'); heart.classList.add('active'); heart.textContent = '♥'; } });
+    syncCart();
+  </script>
+</body>
+</html>
