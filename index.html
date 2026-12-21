@@ -10,6 +10,8 @@
   <meta property="og:description" content="Аккаунты, внутриигровая валюта и услуги с безопасной сделкой FOHOZH." />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="canonical" href="https://avangordov.github.io/fohozh/" />
+  <meta name="robots" content="index, follow" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff41'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='36' font-weight='700' fill='%23101512'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +171,7 @@
     .faq-item summary::-webkit-details-marker { display:none; } .faq-item summary::after { content:'+'; color:var(--acid); font-size:20px; line-height:1; } .faq-item[open] summary::after { content:'−'; }
     .faq-item p { color:var(--muted); font-size:13px; line-height:1.5; margin:13px 0 0; }
     .status-strip { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; } .status-chip { color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:8px 11px; font-size:11px; } .status-chip b { color:var(--acid); font-weight:500; }
+    .seller-cta { display:inline-flex; align-items:center; gap:8px; color:var(--acid); font-size:13px; margin-top:16px; border-bottom:1px solid rgba(200,255,65,.35); padding-bottom:4px; }
     @media (max-width: 880px) { .hero { grid-template-columns:1fr; padding-top:60px; } .hero-art { min-height:390px; max-width:580px; width:100%; margin:0 auto; } .trust-row { grid-template-columns:repeat(2,1fr); } .market-grid { grid-template-columns:repeat(2,1fr); } .ideas { grid-template-columns:1fr; gap:36px; } .ideas-lead { position:static; } }
     @media (max-width: 620px) { .shell { width:min(100% - 28px, 1180px); } .topbar { height:68px; } nav { display:none; } .top-actions .button.ghost { display:none; } .top-actions { gap:7px; } .top-actions > .button:not(.ghost) { padding:10px 11px; font-size:12px; } .hero { padding:52px 0 52px; gap:32px; } h1 { font-size: clamp(48px, 15vw, 72px); } .hero-copy { font-size:15px; } .search { align-items:stretch; flex-wrap:wrap; padding:10px; } .search input { min-width:calc(100% - 38px); } .search .button { width:100%; } .hero-art { min-height:350px; } .deal-card { inset: 22px 6px 18px 16px; } .float-tag { transform:scale(.88); } .tag-one { left:-12px; } .tag-two { right:-12px; } .trust-row { grid-template-columns:1fr; } .section { padding:65px 0; } .section-head { display:block; } .section-title { font-size:34px; margin-bottom:12px; } .market-grid { grid-template-columns:1fr 1fr; gap:9px; } .listing { padding:7px; border-radius:12px; } .listing-image { height:132px; } .listing-info { padding:11px 4px 4px; } .listing-title { font-size:13px; } .listing-meta { font-size:10px; } .listing-price { font-size:14px; } .listing-game { font-size:17px; left:10px; bottom:10px; } .listing-badge { top:8px; left:8px; font-size:8px; } .heart { top:8px; right:8px; width:27px; height:27px; } .ideas-lead .section-title { font-size:42px; } .idea { grid-template-columns:28px 1fr 25px; gap:10px; } .idea h3 { font-size:17px; } .idea p { font-size:13px; } .creator { display:block; padding:23px; } .creator h2 { font-size:24px; } .creator .button { margin-top:18px; width:100%; } footer { display:block; } .footer-links { margin-top:16px; flex-wrap:wrap; gap:12px; } .modal { padding:22px; } .modal h2 { font-size:27px; } .seller-panel { display:block; } .seller-panel .seller-form { border-left:0; border-top:1px solid var(--line); margin-top:20px; padding:20px 0 0; } .faq-grid { grid-template-columns:1fr; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; } }
@@ -237,7 +240,7 @@
       </div>
     </section>
 
-    <section class="shell section" id="sell"><div class="creator"><div><h2>Продаёшь сам? Добро пожаловать.</h2><p>Создай витрину за 3 минуты, подключи безопасную сделку и получай заказы, пока играешь.</p><div class="status-strip"><span class="status-chip"><b>●</b> маркет работает</span><span class="status-chip">публикация бесплатная</span><span class="status-chip">комиссия 5% с сделки</span></div></div><button class="button">Стать продавцом</button></div></section>
+    <section class="shell section" id="sell"><div class="creator"><div><h2>Продаёшь сам? Добро пожаловать.</h2><p>Создай витрину за 3 минуты, подключи безопасную сделку и получай заказы, пока играешь.</p><div class="status-strip"><span class="status-chip"><b>●</b> маркет работает</span><span class="status-chip">публикация бесплатная</span><span class="status-chip">комиссия 5% с сделки</span></div><a class="seller-cta" href="mailto:FOHOZH@gmail.com?subject=Хочу%20стать%20продавцом%20FOHOZH&body=Игра%3A%20%0AЧто%20продаю%3A%20%0AСсылка%20на%20профиль%3A%20">Написать о своей витрине ↗</a></div><button class="button">Стать продавцом</button></div></section>
     <section class="shell section" id="faq"><div class="section-head"><div><div class="eyebrow">Без мелкого шрифта</div><h2 class="section-title">Частые вопросы</h2></div><p class="section-desc">Простые ответы до первой сделки. Если не нашли нужное — поддержка подключится в чате.</p></div><div class="faq-grid"><details class="faq-item"><summary>Когда продавец получает деньги?</summary><p>После того как покупатель подтвердил получение товара. До этого деньги находятся под защитой безопасной сделки.</p></details><details class="faq-item"><summary>Сколько стоит размещение?</summary><p>Нисколько. Размещение и создание витрины бесплатны, FOHOZH получает 5% только с завершённой сделки.</p></details><details class="faq-item"><summary>Что делать, если товар не выдали?</summary><p>Открой спор из заказа. Поддержка проверит историю переписки и вернёт деньги, если продавец нарушил условия.</p></details><details class="faq-item"><summary>Можно ли продавать свои услуги?</summary><p>Да. Буст, коучинг, настройка и другие игровые услуги можно оформить отдельным лотом с понятным сроком выполнения.</p></details></div></section>
   </main>
 
@@ -286,6 +289,7 @@
     state.listings.slice().reverse().forEach(addListingCard);
     state.favorites.forEach((id) => { const card = document.querySelector(`[data-id="${id}"]`); if (card) { const heart = card.querySelector('.heart'); heart.classList.add('active'); heart.textContent = '♥'; } });
     syncCart();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   </script>
 </body>
 </html>
